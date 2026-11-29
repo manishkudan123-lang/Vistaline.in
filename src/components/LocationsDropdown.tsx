@@ -83,7 +83,7 @@ export default function LocationsDropdown() {
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
             className="absolute right-0 top-full mt-2 w-52 bg-white rounded-2xl shadow-xl border border-slate-200/90 p-1.5 text-slate-800 z-50 overflow-hidden"
           >
-            <div className="space-y-0.5">
+            <div className="space-y-0.5 max-h-80 overflow-y-auto pr-0.5">
               {CITIES_LIST.map((city) => {
                 const isActive = activeCityId === city.id;
                 return (

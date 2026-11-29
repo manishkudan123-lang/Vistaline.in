@@ -76,7 +76,7 @@ export default function Hero() {
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pt-32 pb-20 lg:pt-36 lg:pb-24">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
           <div className="flex-1 text-left">
-            <div className="hero-badge">
+            {/* <div className="hero-badge">
               <motion.div
                 className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-bold tracking-wider mb-8 uppercase backdrop-blur-sm"
                 whileHover={{ scale: 1.03, backgroundColor: 'rgba(255,255,255,0.15)' }}
@@ -88,7 +88,7 @@ export default function Hero() {
                 />
                 Hyderabad — Pan-India Delivery
               </motion.div>
-            </div>
+            </div> */}
 
             <h1 className="font-display text-5xl sm:text-7xl lg:text-[96px] font-black tracking-[-0.05em] text-white mb-6 leading-[1.0]" style={{ textShadow: '0 2px 40px rgba(0,0,0,0.2)' }}>
               <span className="hero-title-line block">Modular</span>
@@ -182,7 +182,7 @@ export default function Hero() {
                 <p className="text-xs font-bold text-slate-700 uppercase tracking-wide">Across India</p>
               </motion.div>
 
-              <motion.div
+              {/* <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: 1.4 }}
@@ -190,7 +190,7 @@ export default function Hero() {
               >
                 <MapPin className="w-4 h-4 text-[#FF8800]" />
                 <span className="text-xs font-bold text-slate-800">Hyderabad HQ</span>
-              </motion.div>
+              </motion.div> */}
             </motion.div>
           </div>
         </div>

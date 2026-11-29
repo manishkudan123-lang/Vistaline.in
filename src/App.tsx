@@ -27,6 +27,14 @@ import {
   KochiPage,
   VisakhapatnamPage,
   ThiruvananthapuramPage,
+  MumbaiPage,
+  HosurPage,
+  TumakuruPage,
+  KolarPage,
+  SalemPage,
+  AhmedabadPage,
+  TirupatiPage,
+  VellorePage,
   CityDynamicRoute,
 } from './components/locations';
 
@@ -140,6 +148,15 @@ function AnimatedRoutes() {
         <Route path="/vishakapatnam" element={<PageWrapper><VisakhapatnamPage /></PageWrapper>} />
         <Route path="/thiruvananthapuram" element={<PageWrapper><ThiruvananthapuramPage /></PageWrapper>} />
         <Route path="/triventanampuram" element={<PageWrapper><ThiruvananthapuramPage /></PageWrapper>} />
+        <Route path="/mumbai" element={<PageWrapper><MumbaiPage /></PageWrapper>} />
+        <Route path="/hosur" element={<PageWrapper><HosurPage /></PageWrapper>} />
+        <Route path="/tumakuru" element={<PageWrapper><TumakuruPage /></PageWrapper>} />
+        <Route path="/tumkur" element={<PageWrapper><TumakuruPage /></PageWrapper>} />
+        <Route path="/kolar" element={<PageWrapper><KolarPage /></PageWrapper>} />
+        <Route path="/salem" element={<PageWrapper><SalemPage /></PageWrapper>} />
+        <Route path="/ahmedabad" element={<PageWrapper><AhmedabadPage /></PageWrapper>} />
+        <Route path="/tirupati" element={<PageWrapper><TirupatiPage /></PageWrapper>} />
+        <Route path="/vellore" element={<PageWrapper><VellorePage /></PageWrapper>} />
 
         {/* Legacy /locations/:cityId routes supported for backward-compatibility */}
         <Route path="/locations/hyderabad" element={<PageWrapper><HyderabadPage /></PageWrapper>} />
@@ -156,6 +173,15 @@ function AnimatedRoutes() {
         <Route path="/locations/vishakapatnam" element={<PageWrapper><VisakhapatnamPage /></PageWrapper>} />
         <Route path="/locations/thiruvananthapuram" element={<PageWrapper><ThiruvananthapuramPage /></PageWrapper>} />
         <Route path="/locations/triventanampuram" element={<PageWrapper><ThiruvananthapuramPage /></PageWrapper>} />
+        <Route path="/locations/mumbai" element={<PageWrapper><MumbaiPage /></PageWrapper>} />
+        <Route path="/locations/hosur" element={<PageWrapper><HosurPage /></PageWrapper>} />
+        <Route path="/locations/tumakuru" element={<PageWrapper><TumakuruPage /></PageWrapper>} />
+        <Route path="/locations/tumkur" element={<PageWrapper><TumakuruPage /></PageWrapper>} />
+        <Route path="/locations/kolar" element={<PageWrapper><KolarPage /></PageWrapper>} />
+        <Route path="/locations/salem" element={<PageWrapper><SalemPage /></PageWrapper>} />
+        <Route path="/locations/ahmedabad" element={<PageWrapper><AhmedabadPage /></PageWrapper>} />
+        <Route path="/locations/tirupati" element={<PageWrapper><TirupatiPage /></PageWrapper>} />
+        <Route path="/locations/vellore" element={<PageWrapper><VellorePage /></PageWrapper>} />
         <Route path="/locations/:cityId" element={<PageWrapper><CityDynamicRoute /></PageWrapper>} />
       </RoutesWithKey>
     </AnimatePresence>

@@ -1,8 +1,26 @@
-import { Phone, MapPin, MessageCircle, ArrowUp, Linkedin, Instagram } from 'lucide-react';
+import { Phone, MapPin, MessageCircle, ArrowUp, Linkedin, Instagram, Facebook } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useMotionValueEvent } from 'motion/react';
 import { useState } from 'react';
 import Logo from './Logo';
+
+const socialLinks = [
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/vistalinepvt/?viewAsMember=true',
+    Icon: Linkedin,
+  },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/vistaline_profiles/',
+    Icon: Instagram,
+  },
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/profile.php?id=61594728587745',
+    Icon: Facebook,
+  },
+];
 
 const footerLinks = {
   services: [
@@ -78,24 +96,18 @@ export default function Footer() {
               <a href="mailto:manish@vistaline.in" className="hover:text-[#FF8800] transition-colors">manish@vistaline.in</a>
             </div>
             <div className="flex items-center gap-2 mt-5">
-              <a
-                href="https://www.linkedin.com/in/vistaline-profiles-a25b48412"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#FF8800] flex items-center justify-center transition-all duration-200 group"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-4 h-4 text-slate-300 group-hover:text-white transition-colors" />
-              </a>
-              <a
-                href="https://www.instagram.com/vistalineprofiles"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#FF8800] flex items-center justify-center transition-all duration-200 group"
-                aria-label="Instagram"
-              >
-                <Instagram className="w-4 h-4 text-slate-300 group-hover:text-white transition-colors" />
-              </a>
+              {socialLinks.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#FF8800] flex items-center justify-center transition-all duration-200 group"
+                  aria-label={label}
+                >
+                  <Icon className="w-4 h-4 text-slate-300 group-hover:text-white transition-colors" />
+                </a>
+              ))}
             </div>
           </motion.div>
 

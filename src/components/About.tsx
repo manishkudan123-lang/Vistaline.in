@@ -50,7 +50,7 @@ export default function About() {
               transition={{ duration: 0.5, delay: 0.15, ease: [0.25, 0.1, 0.25, 1] }}
               className="text-slate-600 mb-4 text-base leading-relaxed max-w-xl"
             >
-              Vistaline is a Hyderabad-based premium aluminium and glass partition specialist, serving offices, showrooms, hotels, schools and colleges across India. With over a decade of hands-on experience, we have delivered 500+ partition projects ranging from single executive cabins to full corporate floors.
+              Vistaline is a premium aluminium and glass partition specialist, serving offices, showrooms, hotels, schools and colleges across India. With over a decade of hands-on experience, we have delivered 500+ partition projects ranging from single executive cabins to full corporate floors.
             </motion.p>
 
             <motion.p

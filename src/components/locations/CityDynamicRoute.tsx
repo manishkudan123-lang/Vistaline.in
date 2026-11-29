@@ -24,6 +24,16 @@ const ALIAS_MAP: Record<string, string> = {
   chennai: 'chennai',
   kochi: 'kochi',
   cochin: 'kochi',
+  mumbai: 'mumbai',
+  bombay: 'mumbai',
+  hosur: 'hosur',
+  tumakuru: 'tumakuru',
+  tumkur: 'tumakuru',
+  kolar: 'kolar',
+  salem: 'salem',
+  ahmedabad: 'ahmedabad',
+  tirupati: 'tirupati',
+  vellore: 'vellore',
 };
 
 export default function CityDynamicRoute() {

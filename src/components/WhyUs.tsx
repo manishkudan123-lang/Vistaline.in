@@ -20,7 +20,7 @@ const reasons = [
   {
     icon: PackageCheck,
     title: 'Pan-India Supply',
-    desc: 'Supplying pan-India from Hyderabad. Offices, showrooms, hotels, educational institutions — anywhere you need.',
+    desc: 'Supplying pan-India. Offices, showrooms, hotels, educational institutions — anywhere you need.',
     span: 'lg:col-span-1'
   },
   {

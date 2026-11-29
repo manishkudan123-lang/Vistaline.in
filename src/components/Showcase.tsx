@@ -6,31 +6,17 @@ import { useTilt } from './useTilt';
 import { useGoogleDriveFolder } from './useGoogleDriveFolder';
 
 function ImageWithSkeleton({ src, alt, className }: { src?: string; alt: string; className?: string }) {
-  const [highResLoaded, setHighResLoaded] = useState(false);
-  const [lowResLoaded, setLowResLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    setHighResLoaded(false);
-    setLowResLoaded(false);
+    setLoaded(false);
     setError(false);
   }, [src]);
-
-  const getLowResUrl = (url?: string) => {
-    if (!url) return '';
-    if (url.includes('drive.google.com')) {
-      if (url.includes('sz=')) return url.replace(/sz=w\d+/, 'sz=w100');
-      return `${url}&sz=w100`;
-    }
-    return url;
-  };
-
-  const lowResSrc = getLowResUrl(src);
 
   if (!src) {
     return (
       <div className="absolute inset-0 flex items-center justify-center bg-slate-100 z-0 rounded-[inherit] overflow-hidden">
-        <div className="absolute inset-0 animate-shimmer" />
         <div className="w-8 h-8 rounded-full border-2 border-slate-200 border-t-[#FF8800] animate-spin relative z-10" />
       </div>
     );
@@ -38,29 +24,22 @@ function ImageWithSkeleton({ src, alt, className }: { src?: string; alt: string;
 
   return (
     <>
-      {!lowResLoaded && !highResLoaded && !error && (
+      {!loaded && !error && (
         <div className="absolute inset-0 flex items-center justify-center bg-slate-100 z-0 rounded-[inherit] overflow-hidden">
-          <div className="absolute inset-0 animate-shimmer" />
           <div className="w-8 h-8 rounded-full border-2 border-slate-200 border-t-[#FF8800] animate-spin relative z-10" />
         </div>
       )}
-      {!error && lowResSrc && (
+      {!error && (
         <img
-          src={lowResSrc}
-          alt=""
+          src={src}
+          alt={alt}
+          loading="eager"
           referrerPolicy="no-referrer"
-          onLoad={() => setLowResLoaded(true)}
-          className={`${className} absolute inset-0 w-full h-full object-cover filter blur-lg scale-105 transition-opacity duration-500 z-10 ${highResLoaded ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+          onLoad={() => setLoaded(true)}
+          onError={() => { setLoaded(true); setError(true); }}
+          className={`${className || ''} relative z-10`}
         />
       )}
-      <img
-        src={src}
-        alt={alt}
-        referrerPolicy="no-referrer"
-        onLoad={() => setHighResLoaded(true)}
-        onError={() => { setHighResLoaded(true); setError(true); }}
-        className={`${className} relative z-10 ${highResLoaded && !error ? 'opacity-100 scale-100' : 'opacity-0 scale-95'} transition-all duration-500 ease-out`}
-      />
       {error && (
         <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-400 bg-slate-100 z-20 rounded-[inherit]">
           <svg className="w-12 h-12 mb-2 opacity-20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -297,13 +276,28 @@ function PartitionCard({ partition, index, onImageClick }: { partition: typeof p
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
-        <div className="relative w-full h-full cursor-zoom-in" onClick={() => onImageClick(currentImage)}>
-          <ImageWithSkeleton
-            src={currentImage}
-            alt={partition.name}
-            className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-in-out"
-          />
-          <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/30 transition-all duration-300 flex items-center justify-center pointer-events-none">
+        <div className="relative w-full h-full cursor-zoom-in" onClick={() => currentImage && onImageClick(currentImage)}>
+          {hasImages ? (
+            sliderImages.map((img, i) => (
+              <div
+                key={img.url}
+                className={`absolute inset-0 w-full h-full ${i === imgIdx ? 'visible z-10' : 'invisible z-0 pointer-events-none'}`}
+              >
+                <ImageWithSkeleton
+                  src={img.url}
+                  alt={`${partition.name} ${i + 1}`}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            ))
+          ) : (
+            <ImageWithSkeleton
+              src={undefined}
+              alt={partition.name}
+              className="w-full h-full object-cover"
+            />
+          )}
+          <div className="absolute inset-0 z-[15] bg-slate-900/0 group-hover:bg-slate-900/30 transition-all duration-300 flex items-center justify-center pointer-events-none">
             <motion.div
               initial={{ opacity: 0, scale: 0.5 }}
               whileInView={{ opacity: 1, scale: 1 }}
