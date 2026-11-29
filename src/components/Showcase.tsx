@@ -571,7 +571,7 @@ export default function Showcase() {
                   minScale={0.5}
                   maxScale={8}
                   centerOnInit={true}
-                  wheel={{ smoothStep: 0.005 }}
+                  wheel={{ step: 0.005 }}
                   doubleClick={{ step: 2 }}
                   pinch={{ step: 5 }}
                 >

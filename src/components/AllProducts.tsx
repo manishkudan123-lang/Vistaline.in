@@ -1626,7 +1626,7 @@ export default function AllProducts() {
                         minScale={1}
                         maxScale={4}
                         centerOnInit={true}
-                        wheel={{ smoothStep: 0.005 }}
+                        wheel={{ step: 0.005 }}
                         pinch={{ step: 5 }}
                       >
                         {() => (
