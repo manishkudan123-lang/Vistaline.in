@@ -182,6 +182,8 @@ export default function Hero() {
                 <p className="text-xs font-bold text-slate-700 uppercase tracking-wide">Across India</p>
               </motion.div>
 
+              {/* dummy commits for deployment check  */}
+
               {/* <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
