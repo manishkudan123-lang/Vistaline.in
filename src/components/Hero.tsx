@@ -55,6 +55,7 @@ export default function Hero() {
       <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(circle at 25% 25%, white 1px, transparent 1px)', backgroundSize: '50px 50px' }} />
 
       {/* Cursor-reactive ambient glow */}
+      {/* dummy comment */}
       <motion.div
         className="absolute inset-0 pointer-events-none z-0 transition-opacity duration-300"
         style={{
