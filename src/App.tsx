@@ -97,6 +97,7 @@ function HomePage() {
       <Marquee />
       <About />
       <WhyUs />
+      <ARAISection />
       <Services />
       <CTA />
     </motion.div>
