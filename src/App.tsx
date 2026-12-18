@@ -16,7 +16,6 @@ import Marquee from './components/Marquee';
 import CatalogueButton from './components/CatalogueButton';
 import Gallery from './components/Gallery';
 import SEOHead from './components/SEOHead';
-import ARAISection from './components/ARAISection';
 import {
   HyderabadPage,
   BangalorePage,
@@ -97,7 +96,6 @@ function HomePage() {
       <Marquee />
       <About />
       <WhyUs />
-      <ARAISection />
       <Services />
       <CTA />
     </motion.div>
