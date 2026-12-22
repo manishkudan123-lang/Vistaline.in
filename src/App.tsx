@@ -132,7 +132,7 @@ function PageWrapper({ children }: { children: React.ReactNode }) {
 
 function AnimatedRoutes() {
   const location = useLocation();
-  const displayLocation = useViewTransition();
+  const displayLocation = location;
   const RoutesWithKey = Routes as any;
 
   const renderLocation = displayLocation || location;
