@@ -120,14 +120,7 @@ function AnimatedRoutes() {
   const location = useLocation();
   const displayLocation = useViewTransition();
   const RoutesWithKey = Routes as any;
-  <Route
-  path="/glass-aluminium-solutions"
-  element={
-    <PageWrapper>
-      <GlassAluminiumLanding />
-    </PageWrapper>
-  }
-/>
+  
 
   // Use displayLocation for rendering (morphs via View Transition),
   // or fall back to real location when unsupported
@@ -139,6 +132,14 @@ function AnimatedRoutes() {
         <Route path="/" element={<HomePage />} />
         <Route path="/our-work" element={<PageWrapper><Showcase /></PageWrapper>} />
         <Route path="/products" element={<PageWrapper><AllProducts /></PageWrapper>} />
+        <Route
+  path="/glass-aluminium-solutions"
+  element={
+    <PageWrapper>
+      <GlassAluminiumLanding />
+    </PageWrapper>
+  }
+/>
         <Route path="/contact" element={<PageWrapper><div className="pt-24 pb-12"><Contact /></div></PageWrapper>} />
         <Route path="/gallery" element={<PageWrapper><Gallery /></PageWrapper>} />
         
