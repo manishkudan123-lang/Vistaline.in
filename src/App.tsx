@@ -248,6 +248,9 @@ export default function App() {
   return (
     <BrowserRouter>
       <div className="min-h-screen bg-[#FCF9F8] font-sans text-[#1C1B1B]">
+        <h1 style={{ color: 'red', fontSize: '40px' }}>
+  TEST LANDING PAGE
+</h1>
         <SEOHead />
         <ScrollProgress />
         <ScrollToTop />
