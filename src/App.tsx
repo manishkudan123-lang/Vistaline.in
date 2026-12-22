@@ -16,6 +16,7 @@ import Marquee from './components/Marquee';
 import CatalogueButton from './components/CatalogueButton';
 import Gallery from './components/Gallery';
 import SEOHead from './components/SEOHead';
+import GlassAluminiumLanding from './components/GlassAluminiumLanding';
 import {
   HyderabadPage,
   BangalorePage,
@@ -119,6 +120,14 @@ function AnimatedRoutes() {
   const location = useLocation();
   const displayLocation = useViewTransition();
   const RoutesWithKey = Routes as any;
+  <Route
+  path="/glass-aluminium-solutions"
+  element={
+    <PageWrapper>
+      <GlassAluminiumLanding />
+    </PageWrapper>
+  }
+/>
 
   // Use displayLocation for rendering (morphs via View Transition),
   // or fall back to real location when unsupported
