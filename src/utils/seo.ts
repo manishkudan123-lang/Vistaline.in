@@ -66,6 +66,17 @@ export const DEFAULT_PAGE_SEO: Record<string, PageSEOMetadata> = {
     ogDescription: 'Reach our architectural sales team at +91 8764131313 or manish@vistaline.in. Fast turnarounds on quotations & drawings.',
     ogUrl: `${BASE_URL}/contact`,
   },
+  
+  '/glass-aluminium-solutions': {
+    title: 'Glass and Aluminium Partition Solutions in India | VISTALINE',
+    description: 'Explore premium glass and aluminium partition solutions by Vistaline. Discover modern office partitions, acoustic glass systems, aluminium profiles and turnkey installation services across India.',
+    keywords: 'glass aluminium partition solutions, aluminium glass partitions India, office glass partitions, acoustic glass partitions, aluminium partition systems, modular office partitions, Vistaline',
+    canonical: `${BASE_URL}/glass-aluminium-solutions`,
+    ogTitle: 'Premium Glass & Aluminium Partition Solutions | VISTALINE',
+    ogDescription: 'Discover premium glass and aluminium partition systems for modern offices and commercial spaces. Design, supply and installation across India.',
+    ogUrl: `${BASE_URL}/glass-aluminium-solutions`,
+  },
+
 };
 
 /**
