@@ -1,7 +1,9 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+
+import React, { useState, useEffect, useRef } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { flushSync } from 'react-dom';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
+
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -16,6 +18,8 @@ import Marquee from './components/Marquee';
 import CatalogueButton from './components/CatalogueButton';
 import Gallery from './components/Gallery';
 import SEOHead from './components/SEOHead';
+import GlassAluminiumLanding from './components/GlassAluminiumLanding';
+
 import {
   HyderabadPage,
   BangalorePage,
@@ -40,7 +44,11 @@ import {
 
 function ScrollProgress() {
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   return (
     <motion.div
@@ -52,7 +60,11 @@ function ScrollProgress() {
 
 function ScrollToTop() {
   const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return null;
 }
 
@@ -63,6 +75,7 @@ function useViewTransition() {
 
   useEffect(() => {
     if (location === prevLocation.current) return;
+
     prevLocation.current = location;
 
     const applyTransition = () => {
@@ -77,7 +90,6 @@ function useViewTransition() {
       }
     };
 
-    // Microtask ensures React Router has processed the navigation
     queueMicrotask(applyTransition);
   }, [location]);
 
@@ -108,7 +120,10 @@ function PageWrapper({ children }: { children: React.ReactNode }) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -15 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        duration: 0.45,
+        ease: [0.22, 1, 0.36, 1],
+      }}
     >
       {children}
     </motion.div>
@@ -117,23 +132,57 @@ function PageWrapper({ children }: { children: React.ReactNode }) {
 
 function AnimatedRoutes() {
   const location = useLocation();
-  const displayLocation = useViewTransition();
   const RoutesWithKey = Routes as any;
 
-  // Use displayLocation for rendering (morphs via View Transition),
-  // or fall back to real location when unsupported
-  const renderLocation = displayLocation || location;
+ const renderLocation = location;
 
   return (
     <AnimatePresence mode="wait">
-      <RoutesWithKey location={renderLocation} key={renderLocation.pathname}>
+      <RoutesWithKey
+        location={renderLocation}
+        key={renderLocation.pathname}
+      >
+        {/* Homepage */}
         <Route path="/" element={<HomePage />} />
-        <Route path="/our-work" element={<PageWrapper><Showcase /></PageWrapper>} />
-        <Route path="/products" element={<PageWrapper><AllProducts /></PageWrapper>} />
-        <Route path="/contact" element={<PageWrapper><div className="pt-24 pb-12"><Contact /></div></PageWrapper>} />
-        <Route path="/gallery" element={<PageWrapper><Gallery /></PageWrapper>} />
-        
-        {/* Direct City Routes: /city_name */}
+
+        {/* Main Website Pages */}
+        <Route
+          path="/our-work"
+          element={<PageWrapper><Showcase /></PageWrapper>}
+        />
+
+        <Route
+          path="/products"
+          element={<PageWrapper><AllProducts /></PageWrapper>}
+        />
+
+        {/* New SEO Landing Page */}
+        <Route
+          path="/glass-aluminium-solutions"
+          element={
+            <PageWrapper>
+              <GlassAluminiumLanding />
+            </PageWrapper>
+          }
+        />
+
+        <Route
+          path="/contact"
+          element={
+            <PageWrapper>
+              <div className="pt-24 pb-12">
+                <Contact />
+              </div>
+            </PageWrapper>
+          }
+        />
+
+        <Route
+          path="/gallery"
+          element={<PageWrapper><Gallery /></PageWrapper>}
+        />
+
+        {/* Direct City Routes */}
         <Route path="/hyderabad" element={<PageWrapper><HyderabadPage /></PageWrapper>} />
         <Route path="/bangalore" element={<PageWrapper><BangalorePage /></PageWrapper>} />
         <Route path="/pune" element={<PageWrapper><PunePage /></PageWrapper>} />
@@ -158,7 +207,7 @@ function AnimatedRoutes() {
         <Route path="/tirupati" element={<PageWrapper><TirupatiPage /></PageWrapper>} />
         <Route path="/vellore" element={<PageWrapper><VellorePage /></PageWrapper>} />
 
-        {/* Legacy /locations/:cityId routes supported for backward-compatibility */}
+        {/* Legacy Location Routes */}
         <Route path="/locations/hyderabad" element={<PageWrapper><HyderabadPage /></PageWrapper>} />
         <Route path="/locations/bangalore" element={<PageWrapper><BangalorePage /></PageWrapper>} />
         <Route path="/locations/pune" element={<PageWrapper><PunePage /></PageWrapper>} />
@@ -182,7 +231,13 @@ function AnimatedRoutes() {
         <Route path="/locations/ahmedabad" element={<PageWrapper><AhmedabadPage /></PageWrapper>} />
         <Route path="/locations/tirupati" element={<PageWrapper><TirupatiPage /></PageWrapper>} />
         <Route path="/locations/vellore" element={<PageWrapper><VellorePage /></PageWrapper>} />
-        <Route path="/locations/:cityId" element={<PageWrapper><CityDynamicRoute /></PageWrapper>} />
+
+        {/* Dynamic City Route */}
+        <Route
+          path="/locations/:cityId"
+          element={<PageWrapper><CityDynamicRoute /></PageWrapper>}
+        />
+
       </RoutesWithKey>
     </AnimatePresence>
   );
@@ -192,6 +247,9 @@ export default function App() {
   return (
     <BrowserRouter>
       <div className="min-h-screen bg-[#FCF9F8] font-sans text-[#1C1B1B]">
+        <h1 style={{ color: 'red', fontSize: '40px' }}>
+  TEST LANDING PAGE
+</h1>
         <SEOHead />
         <ScrollProgress />
         <ScrollToTop />
@@ -203,5 +261,5 @@ export default function App() {
     </BrowserRouter>
   );
 }
-// Created by Pentaverse Tech
 
+// Created by Pentaverse Tech
