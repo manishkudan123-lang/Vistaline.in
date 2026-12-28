@@ -8,6 +8,7 @@ import About from './components/About';
 import Showcase from './components/Showcase';
 import AllProducts from './components/AllProducts';
 import WhyUs from './components/WhyUs';
+import ARAISection from './components/ARAISection';
 import Services from './components/Services';
 import CTA from './components/CTA';
 import Contact from './components/Contact';
@@ -96,6 +97,7 @@ function HomePage() {
       <Marquee />
       <About />
       <WhyUs />
+      <ARAISection />
       <Services />
       <CTA />
     </motion.div>
